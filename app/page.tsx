@@ -1,6 +1,7 @@
 ﻿'use client';
 
 import { useState, useEffect, useRef } from 'react';
+import Image from 'next/image';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   LogIn, BookOpen, Camera, Heart, MessageSquare, Info,
@@ -376,7 +377,7 @@ export default function Home() {
         )}
       </AnimatePresence>
 
-      <div className="w-full px-8 py-6 flex flex-col h-full">
+      <div className="w-full px-8 py-6 flex flex-col flex-1 min-h-0">
         {/* Header */}
         <header className="flex items-center justify-between pb-4 border-b border-emerald-900/10 w-full shrink-0">
           <div>
@@ -1653,6 +1654,18 @@ export default function Home() {
           </motion.div>
         )}
       </AnimatePresence>
+
+      <footer className="relative z-10 shrink-0 border-t border-emerald-900/10 bg-white/45 px-4 py-2 backdrop-blur-md">
+        <a
+          href="https://beian.mps.gov.cn/#/query/webSearch?code=51160202511990"
+          rel="noreferrer"
+          target="_blank"
+          className="mx-auto flex w-fit items-center gap-1.5 text-xs text-slate-500 transition-colors hover:text-emerald-700"
+        >
+          <Image src="/gongan.png" alt="公安备案图标" width={20} height={20} />
+          <span>川公网安备51160202511990号</span>
+        </a>
+      </footer>
     </div>
   );
 }
